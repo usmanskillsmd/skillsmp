@@ -1,0 +1,79 @@
+/* Search Page Styles */
+
+.breadcrumb-link {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+.breadcrumb-link:hover { color: var(--accent); }
+
+.active-cmd {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+.search-page-header {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 60px 0;
+}
+
+.breadcrumb-path {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.path-sep { color: var(--text-light); }
+.active-path { color: var(--text); font-weight: 600; }
+
+/* Browse Section */
+.browse-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 60px 40px;
+}
+
+/* Extended card descriptions for search page */
+.browse-section .skill-card .card-desc {
+  -webkit-line-clamp: 4;
+}
+
+/* Loading indicator */
+.loading-indicator {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+  display: none;
+}
+
+.loading-indicator.visible {
+  display: block;
+}
+
+.loading-icon {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .search-page-header,
+  .browse-section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

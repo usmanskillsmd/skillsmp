@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search - Agent Skills Marketplace</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="search.css">
+</head>
+<body>
+  <!-- Top Terminal Bar -->
+  <nav class="top-bar">
+    <div class="top-bar-left">
+      <span class="status-dot green"></span>
+      <span class="terminal-label">ready</span>
+      <a href="index.html" class="breadcrumb-link">~/skillsmp</a>
+      <span class="cursor-blink">|</span>
+    </div>
+    <div class="top-bar-center">
+      <a href="search.html" class="cmd-btn active-cmd">$ ai --search</a>
+      <a href="categories.html" class="cmd-btn">$ cd /categories</a>
+      <a href="index.html" class="cmd-btn">$ watch stats</a>
+      <a href="search.html" class="cmd-btn">$ man docs</a>
+      <a href="search.html" class="cmd-btn">$ api --docs</a>
+    </div>
+    <div class="top-bar-right">
+      <button class="icon-btn theme-btn">☀</button>
+      <span class="lang-btn">🌐 EN</span>
+      <button class="cmd-btn sign-in-btn">$ Sign In →</button>
+    </div>
+  </nav>
+
+  <!-- Manus Banner -->
+  <div class="manus-banner">
+    <div class="manus-banner-inner">
+      <span class="manus-logo">⚙ manus</span>
+      <span class="manus-text">🎯 Run any <strong>Skill</strong> in Manus with one click</span>
+      <button class="get-started-btn">Get Started</button>
+    </div>
+    <button class="close-banner">✕</button>
+  </div>
+
+  <!-- Page Header -->
+  <section class="search-page-header">
+    <div class="breadcrumb-path">
+      <span class="path-segment">$ pwd: ~</span>
+      <span class="path-sep">/</span>
+      <span class="path-segment active-path">search</span>
+    </div>
+  </section>
+
+  <!-- Browse Skills Section -->
+  <section class="browse-section">
+    <div class="section-terminal-header">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="terminal-title">skills --list</span>
+      <span class="terminal-status">ready</span>
+    </div>
+    <h2 class="section-title">> Browse Agent Skills</h2>
+    <div class="sort-buttons">
+      <span>Sort by</span>
+      <button class="sort-btn active">⭐Stars</button>
+      <button class="sort-btn">🕐Recent</button>
+    </div>
+
+    <!-- Search -->
+    <div class="search-section">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="terminal-title">search</span>
+      <div class="search-bar">
+        <span class="search-prompt">$ find 🔍</span>
+        <input type="text" id="searchInput" placeholder="Search 631813 skills: try 'code review', 'git automation', 'data analysis'...">
+      </div>
+    </div>
+
+    <!-- Skills Grid (dynamically populated) -->
+    <div class="skills-grid" id="skillsGrid">
+      <p style="text-align:center;color:#9ca3af;grid-column:1/-1;padding:40px;">Loading skills...</p>
+    </div>
+
+    <!-- REMOVED HARDCODED CARDS - now dynamic -->
+    <div style="display:none">
+      <div class="skill-card-removed">
+        <div class="card-header">
+          <div class="terminal-dots small"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <span class="card-name">openclaw-ghsa-maintainer.md</span>
+          <span class="card-stars">⭐ 332.0k</span>
+        </div>
+        <div class="card-from"><span class="from-badge">🔴</span><span>from "openclaw/openclaw"</span></div>
+        <p class="card-desc">Maintainer workflow for OpenClaw GitHub Security Advisories (GHSA). Use when Codex needs to inspect, patch, validate, or publish a repo advisory, verify private-fork state, prepare advisory Markdown or JSON payloads safely, handle GHSA API-specific publish constraints, or confirm advisory publish success.</p>
+        <div class="card-footer"><span class="card-date">2026-03-19</span><span class="card-fav">♡</span></div>
+      </div>
+
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="terminal-dots small"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <span class="card-name">openclaw-parallels-smoke.md</span>
+          <span class="card-stars">⭐ 332.0k</span>
+        </div>
+        <div class="card-from"><span class="from-badge">🔴</span><span>from "openclaw/openclaw"</span></div>
+        <p class="card-desc">End-to-end Parallels smoke, upgrade, and rerun workflow for OpenClaw across macOS, Windows, and Linux guests. Use when Codex needs to run, debug, or interpret VM-based install, onboarding, gateway smoke tests, latest-release-to-main upgrade checks, fresh snapshot retests, or optional Discord roundtrip verification under Parallels.</p>
+        <div class="card-footer"><span class="card-date">2026-03-23</span><span class="card-fav">♡</span></div>
+      </div>
+
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="terminal-dots small"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <span class="card-name">openclaw-pr-maintainer.md</span>
+          <span class="card-stars">⭐ 332.0k</span>
+        </div>
+        <div class="card-from"><span class="from-badge">🔴</span><span>from "openclaw/openclaw"</span></div>
+        <p class="card-desc">Maintainer workflow for reviewing, triaging, preparing, closing, or landing OpenClaw pull requests and related issues. Use when Codex needs to validate bug-fix claims, search for related issues or PRs, apply or recommend close/reason labels, prepare GitHub comments safely, check review-thread follow-up, or perform maintainer-style PR decision making before merge or closure.</p>
+        <div class="card-footer"><span class="card-date">2026-03-19</span><span class="card-fav">♡</span></div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="terminal-dots small"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <span class="card-name">openclaw-release-maintainer.md</span>
+          <span class="card-stars">⭐ 332.0k</span>
+        </div>
+        <div class="card-from"><span class="from-badge">🔴</span><span>from "openclaw/openclaw"</span></div>
+        <p class="card-desc">Maintainer workflow for OpenClaw releases, prereleases, changelog release notes, and publish validation. Use when Codex needs to prepare or verify stable or beta release steps, align version naming, assemble release notes, check release auth requirements, or validate publish-time commands and artifacts.</p>
+        <div class="card-footer"><span class="card-date">2026-03-23</span><span class="card-fav">♡</span></div>
+      </div>
+
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="terminal-dots small"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <span class="card-name">openclaw-test-heap-leaks.md</span>
+          <span class="card-stars">⭐ 332.0k</span>
+        </div>
+        <div class="card-from"><span class="from-badge">🔴</span><span>from "openclaw/openclaw"</span></div>
+        <p class="card-desc">Investigate 'pnpm test' memory growth, Vitest worker OOMs, and suspicious RSS increases in OpenClaw using the 'scripts/test-parallel.mjs' heap snapshot tooling. Use when Codex needs to reproduce test-lane memory growth, collect repeated '.heapsnapshot' files, compare snapshots from the same worker PID, distinguish transformed-module retention from real data leaks, and fix or reduce the impact by patching cleanup logic or isolating hotspot tests.</p>
+        <div class="card-footer"><span class="card-date">2026-03-20</span><span class="card-fav">♡</span></div>
+      </div>
+
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="terminal-dots small"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <span class="card-name">parallels-discord-roundtrip.md</span>
+          <span class="card-stars">⭐ 332.0k</span>
+        </div>
+        <div class="card-from"><span class="from-badge">🔴</span><span>from "openclaw/openclaw"</span></div>
+        <p class="card-desc">Run the macOS Parallels smoke harness with Discord end-to-end roundtrip verification, including guest send, host verification, host reply, and guest readback.</p>
+        <div class="card-footer"><span class="card-date">2026-03-17</span><span class="card-fav">♡</span></div>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="terminal-dots small"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <span class="card-name">security-triage.md</span>
+          <span class="card-stars">⭐ 332.0k</span>
+        </div>
+        <div class="card-from"><span class="from-badge">🔴</span><span>from "openclaw/openclaw"</span></div>
+        <p class="card-desc">Triage GitHub security advisories for OpenClaw with high-confidence close/keep decisions, exact tag and commit verification, trust-model checks, optional hardening notes, and a final reply ready to post and copy to clipboard.</p>
+        <div class="card-footer"><span class="card-date">2026-03-22</span><span class="card-fav">♡</span></div>
+      </div>
+
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="terminal-dots small"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <span class="card-name">acp-router.md</span>
+          <span class="card-stars">⭐ 332.0k</span>
+        </div>
+        <div class="card-from"><span class="from-badge">🔴</span><span>from "openclaw/openclaw"</span></div>
+        <p class="card-desc">Route plain-language requests for Pi, Claude Code, Codex, OpenCode, Gemini CLI, or ACP harness work into either OpenClaw ACP runtime sessions or direct acpx-driven sessions ("telephone game" flow). For coding-agent thread requests, read this skill first, then use only 'sessions_spawn' for thread creation.</p>
+        <div class="card-footer"><span class="card-date">2026-03-22</span><span class="card-fav">♡</span></div>
+      </div>
+
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="terminal-dots small"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <span class="card-name">diffs.md</span>
+          <span class="card-stars">⭐ 332.0k</span>
+        </div>
+        <div class="card-from"><span class="from-badge">🔴</span><span>from "openclaw/openclaw"</span></div>
+        <p class="card-desc">Use the diffs tool to produce real, shareable diffs (viewer URL, file artifact, or both) instead of manual edit summaries.</p>
+        <div class="card-footer"><span class="card-date">2026-03-03</span><span class="card-fav">♡</span></div>
+      </div>
+
+      <!-- Row 4 -->
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="terminal-dots small"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <span class="card-name">feishu-perm.md</span>
+          <span class="card-stars">⭐ 332.0k</span>
+        </div>
+        <div class="card-from"><span class="from-badge">🔴</span><span>from "openclaw/openclaw"</span></div>
+        <p class="card-desc">Feishu permission management for documents and files. Activate when user mentions sharing, permissions, collaborators.</p>
+        <div class="card-footer"><span class="card-date">2026-02-06</span><span class="card-fav">♡</span></div>
+      </div>
+
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="terminal-dots small"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <span class="card-name">feishu-drive.md</span>
+          <span class="card-stars">⭐ 332.0k</span>
+        </div>
+        <div class="card-from"><span class="from-badge">🔴</span><span>from "openclaw/openclaw"</span></div>
+        <p class="card-desc">Feishu cloud storage file management. Activate when user mentions cloud space, folders, drive.</p>
+        <div class="card-footer"><span class="card-date">2026-02-06</span><span class="card-fav">♡</span></div>
+      </div>
+
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="terminal-dots small"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <span class="card-name">feishu-doc.md</span>
+          <span class="card-stars">⭐ 332.0k</span>
+        </div>
+        <div class="card-from"><span class="from-badge">🔴</span><span>from "openclaw/openclaw"</span></div>
+        <p class="card-desc">Feishu document read/write operations. Activate when user mentions Feishu docs, cloud docs, or docx links.</p>
+        <div class="card-footer"><span class="card-date">2026-02-28</span><span class="card-fav">♡</span></div>
+      </div>
+
+      <!-- Row 5 - More skills -->
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="terminal-dots small"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <span class="card-name">apple-reminders.md</span>
+          <span class="card-stars">⭐ 332.0k</span>
+        </div>
+        <div class="card-from"><span class="from-badge">🔴</span><span>from "openclaw/openclaw"</span></div>
+        <p class="card-desc">Manage Apple Reminders via remindctl CLI (list, add, edit, complete, delete). Supports lists, due dates, and JSON/plain output.</p>
+        <div class="card-footer"><span class="card-date">2026-03-20</span><span class="card-fav">♡</span></div>
+      </div>
+
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="terminal-dots small"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <span class="card-name">apple-notes.md</span>
+          <span class="card-stars">⭐ 332.0k</span>
+        </div>
+        <div class="card-from"><span class="from-badge">🔴</span><span>from "openclaw/openclaw"</span></div>
+        <p class="card-desc">Manage Apple Notes via the 'memo' CLI on macOS (create, view, edit, delete, search, move, and export notes).</p>
+        <div class="card-footer"><span class="card-date">2026-03-13</span><span class="card-fav">♡</span></div>
+      </div>
+
+      <div class="skill-card">
+        <div class="card-header">
+          <div class="terminal-dots small"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+          <span class="card-name">1password.md</span>
+          <span class="card-stars">⭐ 332.0k</span>
+        </div>
+        <div class="card-from"><span class="from-badge">🔴</span><span>from "openclaw/openclaw"</span></div>
+        <p class="card-desc">Set up and use 1Password CLI (op). Use when installing the CLI, enabling desktop app integration, signing in (single or multi-account), or reading/injecting/running secrets via op.</p>
+        <div class="card-footer"><span class="card-date">2026-03-08</span><span class="card-fav">♡</span></div>
+      </div>
+    </div>
+    </div><!-- end hidden -->
+
+    <!-- Loading indicator -->
+    <div class="loading-indicator" id="loadingIndicator">
+      <span class="loading-icon">⟳</span> loading...
+    </div>
+
+    <!-- Show more -->
+    <div class="show-more">
+      <button class="cmd-btn" id="loadMoreBtn">$ show --more →</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="footer-terminal">
+          <span class="footer-prompt">$ cat README.md</span>
+        </div>
+        <h3># Skills Marketplace</h3>
+        <p>Discover and explore AI skills built by the community.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>$ get remote -v</h4>
+          <a href="#">⊙ Twitter</a>
+          <a href="#">⊙ GitHub</a>
+          <a href="#">⊙ Reddit</a>
+        </div>
+        <div class="footer-col">
+          <h4>$ ls /resources/</h4>
+          <a href="#">📄 Skills Docs</a>
+          <a href="#">📄 SKILL Document</a>
+          <a href="#">📄 Official Skills</a>
+          <a href="#">📄 Codex Skills Docs</a>
+          <a href="#">📄 Agent Skills Spec</a>
+        </div>
+        <div class="footer-col">
+          <h4>$ ls /legal/</h4>
+          <a href="#">📄 About</a>
+          <a href="#">📄 Changelog</a>
+          <a href="#">📄 Privacy Policy</a>
+          <a href="#">📄 Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">
+        <span>☀ online v0.1.0 Skill Marketplace</span>
+      </div>
+      <div class="footer-bottom-center">
+        <button class="cmd-btn small">$ cd</button>
+        <button class="cmd-btn small">$ top</button>
+      </div>
+      <div class="footer-bottom-right">
+        <span>© 2026 Skills Marketplace.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data-loader.js"></script>
+  <script>
+    let allSkills = [];
+    let displayCount = 15;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Close banner
+      document.querySelector('.close-banner')?.addEventListener('click', () => {
+        document.querySelector('.manus-banner').style.display = 'none';
+      });
+
+      const data = await loadSkills();
+      allSkills = data.skills;
+
+      // Check for category filter from URL
+      const params = new URLSearchParams(window.location.search);
+      const categoryFilter = params.get('category');
+      const searchInput = document.getElementById('searchInput');
+
+      if (categoryFilter) {
+        allSkills = allSkills.filter(s => s.category === categoryFilter);
+        if (searchInput) searchInput.placeholder = `Filtering "${categoryFilter}" — ${allSkills.length} skills`;
+      }
+
+      renderGrid(allSkills.slice(0, displayCount));
+
+      // Search filter
+      searchInput?.addEventListener('input', () => {
+        const query = searchInput.value.toLowerCase();
+        const filtered = allSkills.filter(s =>
+          (s.name + ' ' + s.description + ' ' + s.owner + ' ' + s.repo).toLowerCase().includes(query)
+        );
+        renderGrid(filtered.slice(0, displayCount));
+      });
+
+      // Sort buttons
+      document.querySelectorAll('.sort-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (btn.textContent.includes('Recent')) {
+            allSkills.sort((a, b) => (b.pushedAt || '').localeCompare(a.pushedAt || ''));
+          } else {
+            allSkills.sort((a, b) => b.stars - a.stars);
+          }
+          const query = searchInput?.value?.toLowerCase() || '';
+          const filtered = query ? allSkills.filter(s => (s.name + ' ' + s.description).toLowerCase().includes(query)) : allSkills;
+          renderGrid(filtered.slice(0, displayCount));
+        });
+      });
+
+      // Show more
+      document.getElementById('loadMoreBtn')?.addEventListener('click', () => {
+        displayCount += 15;
+        const query = searchInput?.value?.toLowerCase() || '';
+        const filtered = query ? allSkills.filter(s => (s.name + ' ' + s.description).toLowerCase().includes(query)) : allSkills;
+        renderGrid(filtered.slice(0, displayCount));
+      });
+    });
+
+    function renderGrid(skills) {
+      const grid = document.getElementById('skillsGrid');
+      if (!grid) return;
+      grid.innerHTML = skills.map(renderSkillCard).join('');
+    }
+  </script>
+</body>
+</html>

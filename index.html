@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Skills Marketplace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Terminal Bar -->
+  <nav class="top-bar">
+    <div class="top-bar-left">
+      <span class="status-dot green"></span>
+      <span class="terminal-label">ready</span>
+      <span class="breadcrumb">~/skillsmp</span>
+      <span class="cursor-blink">|</span>
+    </div>
+    <div class="top-bar-center">
+      <a href="search.html" class="cmd-btn">$ ai --search</a>
+      <a href="categories.html" class="cmd-btn">$ cd /categories</a>
+      <a href="index.html" class="cmd-btn">$ watch stats</a>
+      <a href="search.html" class="cmd-btn">$ man docs</a>
+      <a href="search.html" class="cmd-btn">$ api --docs</a>
+    </div>
+    <div class="top-bar-right">
+      <button class="icon-btn theme-btn">☀</button>
+      <span class="lang-btn">🌐 EN</span>
+      <button class="cmd-btn sign-in-btn">$ Sign In →</button>
+    </div>
+  </nav>
+
+  <!-- Manus Banner -->
+  <div class="manus-banner">
+    <div class="manus-banner-inner">
+      <span class="manus-logo">⚙ manus</span>
+      <span class="manus-text">🎯 Run any <strong>Skill</strong> in Manus with one click</span>
+      <button class="get-started-btn">Get Started</button>
+    </div>
+    <button class="close-banner">✕</button>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="terminal-window hero-terminal">
+          <div class="terminal-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-title">skills.marketplace</span>
+        </div>
+        <p class="hero-file">// main.ts</p>
+        <h1 class="hero-title">> Agent Skills<br>Marketplace<span class="cursor-blink">|</span></h1>
+        <p class="hero-subtitle">> for the open SKILL.md ecosystem</p>
+
+        <div class="stats-box">
+          <div class="stats-inner">
+            <span class="keyword">const</span> <span class="var-name">skills</span> = <span class="stat-number" id="totalCount">631,813</span> ;
+          </div>
+          <p class="stats-comment">// Discover open-source agent skills from GitHub</p>
+        </div>
+
+        <div class="search-hint">
+          <pre class="code-comment">/**
+ * Search with AI semantics or keywords, browse by category, sort
+ * by popularity. All skills use the open SKILL.md standard and are
+ * ready to install
+ */</pre>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="chart-window">
+          <div class="terminal-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-title">trend-analytics.tsx</span>
+          <div class="chart-container">
+            <canvas id="trendChart"></canvas>
+          </div>
+          <p class="chart-note">Based on skill last push time, not same-day commit count</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Browse Agent Skills -->
+  <section class="browse-skills">
+    <div class="section-terminal-header">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="terminal-title">skills --list</span>
+      <span class="terminal-status">ready</span>
+    </div>
+    <h2 class="section-title">> Browse Agent Skills</h2>
+    <div class="sort-buttons">
+      <span>Sort by</span>
+      <button class="sort-btn active">⭐Stars</button>
+      <button class="sort-btn">🕐Recent</button>
+    </div>
+
+    <!-- Search -->
+    <div class="search-section">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="terminal-title">search</span>
+      <div class="search-bar">
+        <span class="search-prompt">$ find 🔍</span>
+        <input type="text" placeholder="Search 631813 skills: try 'code review', 'git automation', 'data analysis'...">
+      </div>
+    </div>
+
+    <!-- Skill Cards Grid (dynamically populated) -->
+    <div class="skills-grid" id="homeSkillsGrid">
+      <p style="text-align:center;color:#9ca3af;grid-column:1/-1;padding:40px;">Loading skills...</p>
+    </div>
+
+    <div class="show-more">
+      <a href="search.html" class="cmd-btn">$ show --more →</a>
+    </div>
+  </section>
+
+  <!-- Browse by Category -->
+  <section class="browse-categories">
+    <div class="section-terminal-header">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="terminal-title">categories.json</span>
+    </div>
+    <h2 class="section-title">> Browse by Category</h2>
+    <p class="section-subtitle">$ Explore agent skills organized by their primary use case</p>
+
+    <div class="categories-grid" id="homeCategoriesGrid">
+      <p style="text-align:center;color:#9ca3af;grid-column:1/-1;padding:40px;">Loading categories...</p>
+    </div>
+    <div class="show-more">
+      <a href="categories.html" class="cmd-btn">$ cd /categories && ls -la →</a>
+    </div>
+  </section>
+
+  <!-- Why Section -->
+  <section class="why-section">
+    <div class="why-grid">
+      <div class="why-left">
+        <div class="section-terminal-header">
+          <div class="terminal-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-title">README.md</span>
+        </div>
+        <h2>## Why Agent Skills Marketplace?</h2>
+        <p>Finding the right agent skill among thousands of GitHub repositories can be overwhelming. Skills Marketplace solves this by providing smart search, category filtering, and quality indicators to help you quickly find exactly what you need.</p>
+        <p>Whether you're a developer automating workflows, a team lead building custom AI tools, or a hobbyist exploring AI coding assistants, you'll find skills for every use case. All skills use the open SKILL.md standard, compatible with Claude Code, Openl Code CLI, and other tools adopting this format.</p>
+        <p class="link-text">[Visit] Ready to explore the largest collection of agent skills for AI coding assistants?</p>
+      </div>
+      <div class="why-right">
+        <div class="section-terminal-header">
+          <div class="terminal-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="tab-group">
+            <span class="tab active">$ Browse</span>
+            <span class="tab">$ Fav</span>
+            <span class="tab">$ GitHub</span>
+          </div>
+        </div>
+        <div class="code-block">
+          <pre><span class="keyword">export const</span> <span class="func-name">BrowseDiscover</span> = () <span class="keyword">=></span> {
+  <span class="keyword">return</span> (
+    <span class="tag">&lt;Q&gt;</span>
+      {<span class="comment">/**
+        * Search through 600000+ agent skills with smart filtering by
+        * category, author, and popularity. Compatible with Claude Code, Codex CLI
+        * and ChatGPT.
+        */</span>}
+    <span class="tag">&lt;/Q&gt;</span>
+  )
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="section-terminal-header">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="terminal-title">faq.md</span>
+      <span class="terminal-status"># questions</span>
+    </div>
+    <h2 class="faq-title"># Frequently Asked Questions</h2>
+    <p class="faq-subtitle">Your guide to agent skills for Claude Code, OpenI Codex, and AI coding tools - discover, install, and create custom skills in IMDs.</p>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="faq-num">L1</span>
+          <span class="faq-icon">💡</span>
+          <span>What are Agent Skills?</span>
+          <span class="faq-toggle">{+}</span>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="faq-num">L2</span>
+          <span class="faq-icon">💡</span>
+          <span>How do I install an agent skill?</span>
+          <span class="faq-toggle">{+}</span>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="faq-num">L3</span>
+          <span class="faq-icon">💡</span>
+          <span>Are these skills safe to use?</span>
+          <span class="faq-toggle">{+}</span>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="faq-num">L4</span>
+          <span class="faq-icon">💡</span>
+          <span>Can I use multiple skills together?</span>
+          <span class="faq-toggle">{+}</span>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="faq-num">L5</span>
+          <span class="faq-icon">💡</span>
+          <span>Can I create and share my own skills?</span>
+          <span class="faq-toggle">{+}</span>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="faq-num">L6</span>
+          <span class="faq-icon">💡</span>
+          <span>How do skills differ from slash commands?</span>
+          <span class="faq-toggle">{+}</span>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="faq-num">L7</span>
+          <span class="faq-icon">💡</span>
+          <span>How often are skills updated?</span>
+          <span class="faq-toggle">{+}</span>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="faq-num">L8</span>
+          <span class="faq-icon">💡</span>
+          <span>Is this website affiliated with Anthropic or OpenAI?</span>
+          <span class="faq-toggle">{+}</span>
+        </div>
+      </div>
+    </div>
+    <p class="faq-footer-text">Still have questions about agent skills?</p>
+    <div class="show-more">
+      <button class="cmd-btn">$ open /docs && explore →</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="footer-terminal">
+          <span class="footer-prompt">$ cat README.md</span>
+        </div>
+        <h3># Skills Marketplace</h3>
+        <p>Discover and explore AI skills built by the community.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>$ get remote -v</h4>
+          <a href="#">⊙ Twitter</a>
+          <a href="#">⊙ GitHub</a>
+          <a href="#">⊙ Reddit</a>
+        </div>
+        <div class="footer-col">
+          <h4>$ ls /resources/</h4>
+          <a href="#">📄 Skills Docs</a>
+          <a href="#">📄 SKILL Document</a>
+          <a href="#">📄 Official Skills</a>
+          <a href="#">📄 Codex Skills Docs</a>
+          <a href="#">📄 Agent Skills Spec</a>
+        </div>
+        <div class="footer-col">
+          <h4>$ ls /legal/</h4>
+          <a href="#">📄 About</a>
+          <a href="#">📄 Changelog</a>
+          <a href="#">📄 Privacy Policy</a>
+          <a href="#">📄 Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">
+        <span>☀ online v0.1.0 Skill Marketplace</span>
+      </div>
+      <div class="footer-bottom-center">
+        <button class="cmd-btn small">$ cd</button>
+        <button class="cmd-btn small">$ top</button>
+      </div>
+      <div class="footer-bottom-right">
+        <span>© 2026 Skills Marketplace.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data-loader.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const data = await loadSkills();
+      // Update total count
+      const countEl = document.getElementById('totalCount');
+      if (countEl) countEl.textContent = data.totalCount.toLocaleString();
+
+      // Render top 9 skills
+      const grid = document.getElementById('homeSkillsGrid');
+      if (grid) {
+        grid.innerHTML = data.skills.slice(0, 9).map(renderSkillCard).join('');
+      }
+
+      // Render categories
+      const catGrid = document.getElementById('homeCategoriesGrid');
+      if (catGrid) {
+        const groups = groupByCategory(data.skills);
+        catGrid.innerHTML = Object.entries(groups)
+          .sort((a, b) => b[1].length - a[1].length)
+          .map(([cat, items]) => renderCategoryCard(cat, items.length))
+          .join('');
+      }
+    });
+  </script>
+</body>
+</html>

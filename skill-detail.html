@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Detail - Agent Skills Marketplace</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="skill-detail.css">
+</head>
+<body>
+  <!-- Top Terminal Bar -->
+  <nav class="top-bar">
+    <div class="top-bar-left">
+      <span class="status-dot green"></span>
+      <span class="terminal-label">ready</span>
+      <a href="index.html" class="breadcrumb-link">~/skillsmp</a>
+      <span class="cursor-blink">|</span>
+    </div>
+    <div class="top-bar-center">
+      <a href="search.html" class="cmd-btn">$ ai --search</a>
+      <a href="categories.html" class="cmd-btn">$ cd /categories</a>
+      <a href="index.html" class="cmd-btn">$ watch stats</a>
+      <a href="search.html" class="cmd-btn">$ man docs</a>
+      <a href="search.html" class="cmd-btn">$ api --docs</a>
+    </div>
+    <div class="top-bar-right">
+      <button class="icon-btn theme-btn">☀</button>
+      <span class="lang-btn">🌐 EN</span>
+      <button class="cmd-btn sign-in-btn">$ Sign In →</button>
+    </div>
+  </nav>
+
+  <!-- Manus Banner -->
+  <div class="manus-banner">
+    <div class="manus-banner-inner">
+      <span class="manus-logo">⚙ manus</span>
+      <span class="manus-text">🎯 Run any <strong>Skill</strong> in Manus with one click</span>
+      <button class="get-started-btn">Get Started</button>
+    </div>
+    <button class="close-banner">✕</button>
+  </div>
+
+  <!-- Breadcrumb Bar -->
+  <div class="detail-breadcrumb-bar">
+    <div class="detail-breadcrumb-inner">
+      <a href="index.html" class="bc-link">$ Skills Marketplace</a>
+      <span class="bc-arrow">→</span>
+      <a href="categories.html" class="bc-link" id="bcCategory">Category</a>
+      <span class="bc-arrow">→</span>
+      <span class="bc-current" id="bcName">Loading...</span>
+    </div>
+  </div>
+
+  <!-- Skill Hero -->
+  <section class="skill-hero">
+    <div class="skill-hero-inner">
+      <div class="skill-hero-left">
+        <div class="skill-name-row">
+          <h1 class="skill-name" id="skillName">Loading...</h1>
+          <!-- Share Buttons -->
+          <div class="share-row">
+            <button class="share-btn" id="shareWebBtn" title="Share skill">🌐</button>
+            <a class="share-btn" id="shareXBtn" href="#" target="_blank" title="Share on X">𝕏</a>
+            <button class="share-btn" id="copyLinkBtn" title="Copy link">🔗</button>
+            <button class="share-btn" id="favBtn" title="Favorite">♡</button>
+          </div>
+        </div>
+        <div class="skill-badges-row" id="skillBadges">
+          <span class="badge-pill badge-version">v1.0.0</span>
+        </div>
+        <p class="skill-desc" id="skillDesc">Loading skill details...</p>
+
+        <!-- Run in Manus CTA -->
+        <div class="manus-cta">
+          <span class="manus-cta-icon">🎯</span>
+          <span class="manus-cta-text">Run this <strong>Skill</strong> in Manus with one click</span>
+          <button class="manus-cta-btn" id="manusRunBtn">Get Started</button>
+        </div>
+
+        <!-- Install Command Block -->
+        <div class="install-block">
+          <div class="install-header">
+            <div class="terminal-dots-sm">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <span class="install-label">$ install --global</span>
+            <a href="#" class="install-link" id="installLink" target="_blank">skills.sh</a>
+          </div>
+          <div class="install-tabs">
+            <button class="install-tab active" data-pm="npx">npx</button>
+            <button class="install-tab" data-pm="bunx">bunx</button>
+            <button class="install-tab" data-pm="pnpm">pnpm</button>
+          </div>
+          <div class="install-body">
+            <code id="installCmd">npx skills add owner/skill-name</code>
+            <button class="install-copy-btn" id="installCopyBtn" title="Copy">📋</button>
+          </div>
+        </div>
+
+        <!-- Download Block -->
+        <div class="download-block">
+          <div class="download-header">
+            <div class="terminal-dots-sm">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <span class="download-label">$ download --local</span>
+            <span class="download-man">man</span>
+          </div>
+          <div class="download-body">
+            <button class="download-btn download-wget" id="wgetBtn">⬇ wget skill.zip</button>
+            <button class="download-btn download-manus" id="manusDownloadBtn">⚙ Run Skill in Manus</button>
+          </div>
+          <div class="download-hint">[HINT] Download the complete skill directory including SKILL.md and all related files</div>
+        </div>
+      </div>
+
+      <div class="skill-hero-right">
+        <!-- Quick Actions Card -->
+        <div class="quick-actions-card">
+          <div class="qa-header">
+            <div class="terminal-dots-sm">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <span class="qa-title">skill.info</span>
+          </div>
+          <div class="qa-body">
+            <div class="qa-stat-row">
+              <span class="qa-label">stars</span>
+              <span class="qa-value" id="sidebarStars">⭐ 0</span>
+            </div>
+            <div class="qa-stat-row">
+              <span class="qa-label">author</span>
+              <span class="qa-value qa-author" id="sidebarAuthor">—</span>
+            </div>
+            <div class="qa-stat-row">
+              <span class="qa-label">repository</span>
+              <span class="qa-value" id="sidebarRepo">—</span>
+            </div>
+            <div class="qa-stat-row">
+              <span class="qa-label">category</span>
+              <span class="qa-value" id="sidebarCategory">—</span>
+            </div>
+            <div class="qa-stat-row">
+              <span class="qa-label">updated</span>
+              <span class="qa-value" id="sidebarUpdated">—</span>
+            </div>
+            <div class="qa-stat-row">
+              <span class="qa-label">license</span>
+              <span class="qa-value" id="sidebarLicense">MIT</span>
+            </div>
+          </div>
+          <div class="qa-actions">
+            <a id="githubBtn" class="qa-btn qa-btn-primary" href="#" target="_blank">🔗 View on GitHub</a>
+            <button class="qa-btn qa-btn-outline" id="sidebarFavBtn">♡ Add to Favorites</button>
+          </div>
+
+          <!-- Compatibility -->
+          <div class="qa-compat">
+            <div class="qa-compat-title">Compatibility</div>
+            <div class="qa-compat-list" id="compatList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content Body -->
+  <section class="skill-main">
+    <div class="skill-main-inner">
+      <div class="skill-main-left">
+        <!-- Content Header -->
+        <div class="content-header-bar">
+          <div class="content-header-left">
+            <div class="terminal-dots-sm">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <span class="content-file-name" id="tabFileName">SKILL.md</span>
+            <span class="content-status">ready</span>
+          </div>
+          <div class="content-header-actions">
+            <button class="content-action-btn" id="downloadMdBtn" title="Download SKILL.md">⬇ Download</button>
+            <button class="content-action-btn" id="copyContentBtn" title="Copy content">📋 Copy</button>
+          </div>
+        </div>
+
+        <!-- SKILL.md Body -->
+        <div class="skill-content-body">
+          <div class="markdown-content" id="skillBody">
+            <div class="loading-skeleton">
+              <div class="skel-line skel-w80"></div>
+              <div class="skel-line skel-w60"></div>
+              <div class="skel-line skel-w90"></div>
+              <div class="skel-line skel-w40"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <div class="skill-main-right">
+        <!-- Table of Contents -->
+        <div class="toc-card" id="tocCard" style="display:none;">
+          <div class="toc-header">
+            <div class="terminal-dots-sm">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <span class="toc-title">table_of_contents</span>
+          </div>
+          <nav class="toc-body" id="tocBody"></nav>
+        </div>
+
+        <!-- Content Quality Badges -->
+        <div class="quality-card" id="qualityCard" style="display:none;">
+          <div class="quality-header">
+            <div class="terminal-dots-sm">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <span class="quality-title">skill.quality</span>
+          </div>
+          <div class="quality-body" id="qualityBody"></div>
+        </div>
+
+        <!-- Related Skills -->
+        <div class="related-card">
+          <div class="related-header">
+            <div class="terminal-dots-sm">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <span class="related-title">related.skills</span>
+          </div>
+          <div class="related-body" id="relatedSkills">
+            <p class="related-loading">Loading related skills...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="footer-terminal"><span class="footer-prompt">$ cat README.md</span></div>
+        <h3># Skills Marketplace</h3>
+        <p>Discover and explore AI skills built by the community.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>$ get remote -v</h4>
+          <a href="#">⊙ Twitter</a><a href="#">⊙ GitHub</a><a href="#">⊙ Reddit</a>
+        </div>
+        <div class="footer-col">
+          <h4>$ ls /resources/</h4>
+          <a href="#">📄 Skills Docs</a><a href="#">📄 SKILL Document</a><a href="#">📄 Official Skills</a><a href="#">📄 Codex Skills Docs</a><a href="#">📄 Agent Skills Spec</a>
+        </div>
+        <div class="footer-col">
+          <h4>$ ls /legal/</h4>
+          <a href="#">📄 About</a><a href="#">📄 Changelog</a><a href="#">📄 Privacy Policy</a><a href="#">📄 Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-left"><span>☀ online v0.1.0 Skill Marketplace</span></div>
+      <div class="footer-bottom-center">
+        <a href="index.html" class="cmd-btn small">$ cd</a>
+        <a href="#" class="cmd-btn small" onclick="window.scrollTo(0,0)">$ top</a>
+      </div>
+      <div class="footer-bottom-right"><span>© 2026 Skills Marketplace.</span></div>
+    </div>
+  </footer>
+
+  <script src="data-loader.js"></script>
+  <script>
+    // ---- Compatibility tools with links ----
+    const COMPAT_TOOLS = [
+      { name: 'Claude Code', url: 'https://docs.anthropic.com/en/docs/claude-code', icon: '🟣' },
+      { name: 'Cursor', url: 'https://www.cursor.com/', icon: '🔵' },
+      { name: 'Windsurf', url: 'https://windsurf.com/', icon: '🟢' },
+      { name: 'Codex CLI', url: 'https://github.com/openai/codex', icon: '⚫' },
+      { name: 'ChatGPT', url: 'https://chatgpt.com/', icon: '🟠' },
+    ];
+
+    function toggleFav(el) {
+      if (el.textContent.includes('♡')) {
+        el.textContent = '♥ Favorited';
+        el.classList.add('favorited');
+      } else {
+        el.textContent = '♡ Add to Favorites';
+        el.classList.remove('favorited');
+      }
+    }
+
+    document.querySelector('.close-banner')?.addEventListener('click', () => {
+      document.querySelector('.manus-banner').style.display = 'none';
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(window.location.search);
+      const skillId = params.get('id');
+
+      if (!skillId) {
+        document.getElementById('skillName').textContent = 'Skill not found';
+        document.getElementById('skillDesc').textContent = 'No skill ID provided.';
+        return;
+      }
+
+      const data = await loadSkills();
+      const skill = data.skills.find(s => s.id === skillId);
+
+      if (!skill) {
+        document.getElementById('skillName').textContent = 'Skill not found';
+        document.getElementById('skillDesc').textContent = `Skill "${skillId}" not found.`;
+        return;
+      }
+
+      const rawUrl = skill.rawUrl || `https://raw.githubusercontent.com/${skill.owner}/${skill.repo}/main/SKILL.md`;
+      const stars = skill.stars >= 1000 ? (skill.stars / 1000).toFixed(1) + 'k' : skill.stars;
+
+      // ---- Page Title ----
+      document.title = `${skill.name} - Agent Skills Marketplace`;
+
+      // ---- Breadcrumb ----
+      document.getElementById('bcCategory').textContent = skill.category;
+      document.getElementById('bcCategory').href = `search.html?category=${encodeURIComponent(skill.category)}`;
+      document.getElementById('bcName').textContent = skill.name;
+
+      // ---- Hero ----
+      document.getElementById('skillName').textContent = skill.name;
+      document.getElementById('skillDesc').textContent = skill.description || 'No description available.';
+
+      // ---- Badges ----
+      document.getElementById('skillBadges').innerHTML = `
+        <a href="search.html?category=${encodeURIComponent(skill.category)}" class="badge-pill badge-category">${escapeHtml(skill.category)}</a>
+        <span class="badge-pill badge-repo">${escapeHtml(skill.owner)}/${escapeHtml(skill.repo)}</span>
+        <span class="badge-pill badge-stars">⭐ ${stars}</span>
+        <span class="badge-pill badge-version">v1.0.0</span>
+        <span class="badge-pill badge-verified">✓ Verified</span>
+      `;
+
+      // ---- Share Buttons ----
+      const pageUrl = window.location.href;
+      const shareText = `${skill.name} - Agent Skills Marketplace`;
+
+      document.getElementById('shareWebBtn').addEventListener('click', () => {
+        if (navigator.share) {
+          navigator.share({ title: shareText, url: pageUrl });
+        } else {
+          navigator.clipboard.writeText(pageUrl);
+          showToast('Link copied!');
+        }
+      });
+
+      document.getElementById('shareXBtn').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(pageUrl)}`;
+
+      document.getElementById('copyLinkBtn').addEventListener('click', () => {
+        navigator.clipboard.writeText(pageUrl);
+        showToast('Link copied!');
+      });
+
+      document.getElementById('favBtn').addEventListener('click', function() {
+        if (this.textContent === '♡') {
+          this.textContent = '♥';
+          this.classList.add('active');
+        } else {
+          this.textContent = '♡';
+          this.classList.remove('active');
+        }
+      });
+
+      // ---- Install Block (npx/bunx/pnpm) ----
+      const installCmds = {
+        npx: `npx skills add ${skill.owner}/${skill.name}`,
+        bunx: `bunx skills add ${skill.owner}/${skill.name}`,
+        pnpm: `pnpm dlx skills add ${skill.owner}/${skill.name}`,
+      };
+      document.getElementById('installCmd').textContent = installCmds.npx;
+
+      document.querySelectorAll('.install-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.install-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById('installCmd').textContent = installCmds[tab.dataset.pm];
+        });
+      });
+
+      document.getElementById('installCopyBtn').addEventListener('click', () => {
+        const cmd = document.getElementById('installCmd').textContent;
+        navigator.clipboard.writeText(cmd);
+        document.getElementById('installCopyBtn').textContent = '✅';
+        setTimeout(() => document.getElementById('installCopyBtn').textContent = '📋', 2000);
+      });
+
+      // ---- Download Block ----
+      document.getElementById('wgetBtn').addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.href = rawUrl;
+        a.download = `${skill.name}-SKILL.md`;
+        a.target = '_blank';
+        a.click();
+        showToast('Downloading SKILL.md...');
+      });
+
+      const manusUrl = `https://manus.im/skills/${skill.owner}/${skill.name}`;
+      document.getElementById('manusRunBtn').addEventListener('click', () => window.open(manusUrl, '_blank'));
+      document.getElementById('manusDownloadBtn').addEventListener('click', () => window.open(manusUrl, '_blank'));
+
+      // ---- Sidebar Info ----
+      document.getElementById('sidebarStars').textContent = `⭐ ${stars}`;
+      document.getElementById('sidebarAuthor').textContent = skill.author || skill.owner;
+      document.getElementById('sidebarRepo').textContent = `${skill.owner}/${skill.repo}`;
+      document.getElementById('sidebarCategory').textContent = skill.category;
+      document.getElementById('sidebarUpdated').textContent = skill.pushedAt || 'Unknown';
+      document.getElementById('githubBtn').href = skill.repoUrl || '#';
+      document.getElementById('tabFileName').textContent = `${skill.name}/SKILL.md`;
+
+      document.getElementById('sidebarFavBtn').addEventListener('click', function() { toggleFav(this); });
+
+      // ---- Compatibility (clickable links) ----
+      document.getElementById('compatList').innerHTML = COMPAT_TOOLS.map(t =>
+        `<a href="${t.url}" target="_blank" class="qa-compat-item">
+          <span class="compat-icon compat-yes">✓</span>
+          <span class="compat-tool-name">${t.name}</span>
+          <span class="compat-open">↗</span>
+        </a>`
+      ).join('');
+
+      // ---- Body Content (per-skill detail file) ----
+      const bodyEl = document.getElementById('skillBody');
+      let rawMarkdown = null;
+
+      try {
+        const detailRes = await fetch(`/data/details/${encodeURIComponent(skillId)}.json`);
+        if (detailRes.ok) {
+          const detail = await detailRes.json();
+          if (detail.bodyHtml) {
+            bodyEl.innerHTML = detail.bodyHtml;
+          }
+        }
+      } catch(e) {}
+
+      // Fallback if body is still skeleton
+      if (bodyEl.querySelector('.loading-skeleton')) {
+        try {
+          const rawRes = await fetch(rawUrl);
+          if (rawRes.ok) {
+            rawMarkdown = await rawRes.text();
+            bodyEl.innerHTML = '<pre class="raw-md">' + escapeHtml(rawMarkdown) + '</pre>';
+          } else {
+            bodyEl.innerHTML = '<p class="no-content">Content not available. <a href="' + escapeHtml(skill.repoUrl || '') + '" target="_blank">View on GitHub →</a></p>';
+          }
+        } catch(e) {
+          bodyEl.innerHTML = '<p class="no-content">Failed to load. <a href="' + escapeHtml(skill.repoUrl || '') + '" target="_blank">View on GitHub →</a></p>';
+        }
+      }
+
+      // ---- Content Header Actions (Download .md / Copy) ----
+      document.getElementById('downloadMdBtn').addEventListener('click', async () => {
+        let content = rawMarkdown || bodyEl.innerText;
+        if (!rawMarkdown) {
+          try {
+            const r = await fetch(rawUrl);
+            if (r.ok) content = await r.text();
+          } catch(e) {}
+        }
+        const blob = new Blob([content], { type: 'text/markdown' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `${skill.name}-SKILL.md`; a.click();
+        URL.revokeObjectURL(url);
+        showToast('Downloaded!');
+      });
+
+      document.getElementById('copyContentBtn').addEventListener('click', async () => {
+        let content = rawMarkdown || bodyEl.innerText;
+        if (!rawMarkdown) {
+          try {
+            const r = await fetch(rawUrl);
+            if (r.ok) content = await r.text();
+          } catch(e) {}
+        }
+        navigator.clipboard.writeText(content);
+        document.getElementById('copyContentBtn').textContent = '✅ Copied';
+        setTimeout(() => document.getElementById('copyContentBtn').textContent = '📋 Copy', 2000);
+      });
+
+      // ---- Style code blocks ----
+      bodyEl.querySelectorAll('pre').forEach(pre => {
+        if (pre.classList.contains('raw-md')) return;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'code-block-styled';
+        const code = pre.querySelector('code');
+        const lang = code?.className?.replace('language-', '') || '';
+        wrapper.innerHTML = `<div class="code-block-header"><span class="code-lang">${lang || 'code'}</span><button class="code-copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block-styled').querySelector('pre').textContent);this.textContent='✅';setTimeout(()=>this.textContent='📋',1500);">📋</button></div>`;
+        pre.parentNode.insertBefore(wrapper, pre);
+        wrapper.appendChild(pre);
+      });
+
+      // ---- Style tables ----
+      bodyEl.querySelectorAll('table').forEach(table => {
+        if (!table.parentElement.classList.contains('table-wrapper')) {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'table-wrapper';
+          table.parentNode.insertBefore(wrapper, table);
+          wrapper.appendChild(table);
+        }
+      });
+
+      // ---- Table of Contents ----
+      const headings = bodyEl.querySelectorAll('h2, h3');
+      const tocCard = document.getElementById('tocCard');
+      const tocBody = document.getElementById('tocBody');
+      if (headings.length >= 3) {
+        tocCard.style.display = 'block';
+        let tocHtml = '<ul class="toc-list">';
+        headings.forEach((h, i) => {
+          const id = 'section-' + i;
+          h.id = id;
+          const indent = h.tagName === 'H3' ? ' class="toc-sub"' : '';
+          tocHtml += `<li${indent}><a href="#${id}">${h.textContent}</a></li>`;
+        });
+        tocHtml += '</ul>';
+        tocBody.innerHTML = tocHtml;
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              tocBody.querySelectorAll('a').forEach(a => a.classList.remove('toc-active'));
+              const link = tocBody.querySelector(`a[href="#${entry.target.id}"]`);
+              if (link) link.classList.add('toc-active');
+            }
+          });
+        }, { rootMargin: '-80px 0px -70% 0px' });
+        headings.forEach(h => observer.observe(h));
+      }
+
+      // ---- Quality Badges ----
+      const qualityCard = document.getElementById('qualityCard');
+      const qualityBody = document.getElementById('qualityBody');
+      const bodyLen = bodyEl.innerHTML.length;
+      const sectionCount = headings.length;
+      const hasCode = bodyEl.querySelectorAll('pre, code').length > 0;
+      const hasTable = bodyEl.querySelectorAll('table').length > 0;
+      const hasList = bodyEl.querySelectorAll('ul, ol').length > 0;
+
+      let qScore = 0;
+      if (bodyLen > 500) qScore++;
+      if (bodyLen > 2000) qScore++;
+      if (bodyLen > 4000) qScore++;
+      if (sectionCount >= 3) qScore++;
+      if (sectionCount >= 6) qScore++;
+      if (hasCode) qScore++;
+      if (hasTable) qScore++;
+      if (hasList) qScore++;
+      const pct = Math.round((qScore / 8) * 100);
+
+      const depth = bodyLen > 4000 ? 'Comprehensive guide' : bodyLen > 2000 ? 'Detailed reference' : bodyLen > 500 ? 'Standard reference' : 'Quick overview';
+      const difficulty = sectionCount >= 8 ? 'Advanced' : sectionCount >= 5 ? 'Intermediate' : 'Beginner';
+      const diffColor = difficulty === 'Advanced' ? '#ef4444' : difficulty === 'Intermediate' ? '#f59e0b' : '#22c55e';
+
+      qualityCard.style.display = 'block';
+      qualityBody.innerHTML = `
+        <div class="quality-score">
+          <div class="quality-bar-bg"><div class="quality-bar-fill" style="width:${pct}%"></div></div>
+          <span class="quality-pct">${pct}%</span>
+        </div>
+        <div class="quality-badges">
+          <span class="q-badge"><span class="q-icon">📄</span> ${sectionCount} sections</span>
+          <span class="q-badge"><span class="q-icon">📏</span> ${depth}</span>
+          <span class="q-badge" style="border-color:${diffColor}"><span class="q-icon">🎯</span> ${difficulty}</span>
+          ${hasCode ? '<span class="q-badge"><span class="q-icon">💻</span> Code examples</span>' : ''}
+          ${hasTable ? '<span class="q-badge"><span class="q-icon">📊</span> Data tables</span>' : ''}
+          ${hasList ? '<span class="q-badge"><span class="q-icon">✅</span> Checklists</span>' : ''}
+        </div>
+      `;
+
+      // ---- Related Skills ----
+      const related = data.skills
+        .filter(s => s.category === skill.category && s.id !== skillId)
+        .sort((a, b) => b.stars - a.stars)
+        .slice(0, 6);
+
+      const relatedEl = document.getElementById('relatedSkills');
+      if (related.length > 0) {
+        relatedEl.innerHTML = related.map(s => `
+          <a href="skill-detail.html?id=${s.id}" class="related-skill-item">
+            <div class="related-skill-name">${escapeHtml(s.name)}</div>
+            <div class="related-skill-meta">
+              <span class="related-skill-stars">⭐ ${s.stars >= 1000 ? (s.stars/1000).toFixed(1)+'k' : s.stars}</span>
+              <span class="related-skill-from">${escapeHtml(s.owner)}</span>
+            </div>
+          </a>
+        `).join('');
+      } else {
+        relatedEl.innerHTML = '<p class="no-content">No related skills found.</p>';
+      }
+    });
+
+    // ---- Toast notification ----
+    function showToast(msg) {
+      let t = document.getElementById('toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'toast';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.className = 'toast show';
+      setTimeout(() => t.className = 'toast', 2500);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse by Category - Agent Skills Marketplace</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="categories.css">
+</head>
+<body>
+  <!-- Top Terminal Bar -->
+  <nav class="top-bar">
+    <div class="top-bar-left">
+      <span class="status-dot green"></span>
+      <span class="terminal-label">ready</span>
+      <a href="index.html" class="breadcrumb">~/skillsmp</a>
+      <span class="cursor-blink">|</span>
+    </div>
+    <div class="top-bar-center">
+      <a href="search.html" class="cmd-btn">$ ai --search</a>
+      <a href="categories.html" class="cmd-btn active-cmd">$ cd /categories</a>
+      <a href="index.html" class="cmd-btn">$ watch stats</a>
+      <a href="search.html" class="cmd-btn">$ man docs</a>
+      <a href="search.html" class="cmd-btn">$ api --docs</a>
+    </div>
+    <div class="top-bar-right">
+      <button class="icon-btn theme-btn">☀</button>
+      <span class="lang-btn">🌐 EN</span>
+      <button class="cmd-btn sign-in-btn">$ Sign In →</button>
+    </div>
+  </nav>
+
+  <!-- Manus Banner -->
+  <div class="manus-banner">
+    <div class="manus-banner-inner">
+      <span class="manus-logo">⚙ manus</span>
+      <span class="manus-text">🎯 Run any <strong>Skill</strong> in Manus with one click</span>
+      <button class="get-started-btn">Get Started</button>
+    </div>
+    <button class="close-banner">✕</button>
+  </div>
+
+  <!-- Page Header -->
+  <section class="cat-page-header">
+    <div class="breadcrumb-path">
+      <span class="path-segment">$ pwd: ~</span>
+      <span class="path-sep">/</span>
+      <span class="path-segment active-path">categories</span>
+    </div>
+    <h1 class="page-title"><span class="keyword">export</span> Browse by Category</h1>
+    <p class="page-subtitle">Explore agent skills organized by their primary use case</p>
+
+    <div class="info-box">
+      <span class="info-label">cursor.info</span>
+      <p><span class="info-tag">[INFO]</span> Note: A skill may belong to multiple categories</p>
+    </div>
+  </section>
+
+  <!-- Dynamic Categories Container -->
+  <div id="categoriesContainer">
+    <p style="text-align:center;color:#9ca3af;padding:40px;">Loading categories...</p>
+  </div>
+
+  <!-- REMOVED HARDCODED - replaced with dynamic -->
+  <div style="display:none">
+  <section class="category-section-removed">
+    <div class="cat-section-header">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="cat-section-title">toolsIndex.ts</span>
+      <span class="cat-section-count">6 tools →</span>
+    </div>
+    <div class="cat-section-body">
+      <div class="cat-export-header">
+        <span class="cat-export-icon">🛠</span>
+        <span class="keyword">export</span> <span class="cat-export-name">Tools</span>
+        <span class="cat-export-stats">// 351636 skills</span>
+      </div>
+      <div class="sub-categories-grid">
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">debugging.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Debugging</span>
+            <br><span class="comment">// 58971 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">productivity-tools.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Productivity & Organization</span>
+            <br><span class="comment">// 53775 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">system-admin.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">System Administration</span>
+            <br><span class="comment">// 4475 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">automation-tools.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Automation Tools</span>
+            <br><span class="comment">// 3877 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">ide-plugins.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">IDE Plugins</span>
+            <br><span class="comment">// 2977 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">cli-tools.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">CLI Tools</span>
+            <br><span class="comment">// 2477 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">domain-utilities.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Domain & DNS Tools</span>
+            <br><span class="comment">// 1877 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">browser-utilities.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Browser Utilities</span>
+            <br><span class="comment">// 1577 skills</span>
+          </div>
+        </a>
+      </div>
+      <div class="cat-view-all">
+        <button class="cmd-btn">$ cd /categories && ls →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category: Business -->
+  <section class="category-section">
+    <div class="cat-section-header">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="cat-section-title">businessIndex.ts</span>
+      <span class="cat-section-count">6 business →</span>
+    </div>
+    <div class="cat-section-body">
+      <div class="cat-export-header">
+        <span class="cat-export-icon">💼</span>
+        <span class="keyword">export</span> <span class="cat-export-name">Business</span>
+        <span class="cat-export-stats">// 113966 skills</span>
+      </div>
+      <div class="sub-categories-grid">
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">sales-marketing.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Sales & Marketing</span>
+            <br><span class="comment">// 32150 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">project-management.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Project Management</span>
+            <br><span class="comment">// 28400 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">finance-investment.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Finance & Investment</span>
+            <br><span class="comment">// 18200 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">health-fitness.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Health & Fitness</span>
+            <br><span class="comment">// 12100 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">real-estate-legal.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Real Estate & Legal</span>
+            <br><span class="comment">// 8500 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">payment.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Payment</span>
+            <br><span class="comment">// 6200 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">e-commerce.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">E-commerce</span>
+            <br><span class="comment">// 5100 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">business-apps.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Business Apps</span>
+            <br><span class="comment">// 3316 skills</span>
+          </div>
+        </a>
+      </div>
+      <div class="cat-view-all">
+        <button class="cmd-btn">$ cd /categories && ls →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category: Development -->
+  <section class="category-section">
+    <div class="cat-section-header">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="cat-section-title">developmentIndex.ts</span>
+      <span class="cat-section-count">8 dev →</span>
+    </div>
+    <div class="cat-section-body">
+      <div class="cat-export-header">
+        <span class="cat-export-icon">💻</span>
+        <span class="keyword">export</span> <span class="cat-export-name">Development</span>
+        <span class="cat-export-stats">// 100930 skills</span>
+      </div>
+      <div class="sub-categories-grid">
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">architecture-patterns.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Architecture Patterns</span>
+            <br><span class="comment">// 18500 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">frontend.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Frontend</span>
+            <br><span class="comment">// 16200 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">backend.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Backend</span>
+            <br><span class="comment">// 14800 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">cms-frameworks.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">CMS & Platforms</span>
+            <br><span class="comment">// 11200 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">game-dev.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Game Development</span>
+            <br><span class="comment">// 8900 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">full-stack.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Full Stack</span>
+            <br><span class="comment">// 7600 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">scripting.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Scripting</span>
+            <br><span class="comment">// 6200 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">mobile.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Mobile</span>
+            <br><span class="comment">// 5400 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">package-distribution.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Package & Distribution</span>
+            <br><span class="comment">// 4100 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">framework-internals.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Framework Internals</span>
+            <br><span class="comment">// 3200 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">ecommerce-dev.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">E-commerce Development</span>
+            <br><span class="comment">// 2830 skills</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category: Data & AI -->
+  <section class="category-section">
+    <div class="cat-section-header">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="cat-section-title">dataAiIndex.ts</span>
+      <span class="cat-section-count">6 data-ai →</span>
+    </div>
+    <div class="cat-section-body">
+      <div class="cat-export-header">
+        <span class="cat-export-icon">🤖</span>
+        <span class="keyword">export</span> <span class="cat-export-name">Data & AI</span>
+        <span class="cat-export-stats">// 53145 skills</span>
+      </div>
+      <div class="sub-categories-grid">
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">llm-ai.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">LLM & AI</span>
+            <br><span class="comment">// 18500 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">data-engineering.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Data Engineering</span>
+            <br><span class="comment">// 12400 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">machine-learning.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Machine Learning</span>
+            <br><span class="comment">// 9800 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">data-analysis.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Data Analysis</span>
+            <br><span class="comment">// 8245 skills</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category: Testing & Security -->
+  <section class="category-section">
+    <div class="cat-section-header">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="cat-section-title">testingSecurityIndex.ts</span>
+      <span class="cat-section-count">4 testing-security →</span>
+    </div>
+    <div class="cat-section-body">
+      <div class="cat-export-header">
+        <span class="cat-export-icon">🔒</span>
+        <span class="keyword">export</span> <span class="cat-export-name">Testing & Security</span>
+        <span class="cat-export-stats">// 40647 skills</span>
+      </div>
+      <div class="sub-categories-grid">
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">code-quality.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Code Quality</span>
+            <br><span class="comment">// 14200 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">testing.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Testing</span>
+            <br><span class="comment">// 11300 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">security.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Security</span>
+            <br><span class="comment">// 9800 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">devops-ci.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">DevOps</span>
+            <br><span class="comment">// 5347 skills</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category: DevOps -->
+  <section class="category-section">
+    <div class="cat-section-header">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="cat-section-title">devopsIndex.ts</span>
+      <span class="cat-section-count">6 devops →</span>
+    </div>
+    <div class="cat-section-body">
+      <div class="cat-export-header">
+        <span class="cat-export-icon">🎨</span>
+        <span class="keyword">export</span> <span class="cat-export-name">DevOps</span>
+        <span class="cat-export-stats">// 55048 skills</span>
+      </div>
+      <div class="sub-categories-grid">
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">git-workflows.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Git Workflows</span>
+            <br><span class="comment">// 15400 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">ci-cd.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">CI/CD</span>
+            <br><span class="comment">// 12300 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">cloud.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Cloud</span>
+            <br><span class="comment">// 10200 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">containers.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Containers</span>
+            <br><span class="comment">// 8700 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">monitoring.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Monitoring</span>
+            <br><span class="comment">// 5148 skills</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category: Documentation -->
+  <section class="category-section">
+    <div class="cat-section-header">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="cat-section-title">documentationIndex.ts</span>
+      <span class="cat-section-count">4 documentation →</span>
+    </div>
+    <div class="cat-section-body">
+      <div class="cat-export-header">
+        <span class="cat-export-icon">📖</span>
+        <span class="keyword">export</span> <span class="cat-export-name">Documentation</span>
+        <span class="cat-export-stats">// 44760 skills</span>
+      </div>
+      <div class="sub-categories-grid">
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">knowledge-base.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Knowledge Base</span>
+            <br><span class="comment">// 15200 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">markdown-docs.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Technical Docs</span>
+            <br><span class="comment">// 12400 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">education.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Education</span>
+            <br><span class="comment">// 9800 skills</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category: Content & Media -->
+  <section class="category-section">
+    <div class="cat-section-header">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="cat-section-title">contentMediaIndex.ts</span>
+      <span class="cat-section-count">5 content-media →</span>
+    </div>
+    <div class="cat-section-body">
+      <div class="cat-export-header">
+        <span class="cat-export-icon">✏️</span>
+        <span class="keyword">export</span> <span class="cat-export-name">Content & Media</span>
+        <span class="cat-export-stats">// 41045 skills</span>
+      </div>
+      <div class="sub-categories-grid">
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">documents.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Documents</span>
+            <br><span class="comment">// 12500 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">content-creation.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Content Creation</span>
+            <br><span class="comment">// 11200 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">design.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Design</span>
+            <br><span class="comment">// 9800 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">media.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Media</span>
+            <br><span class="comment">// 7545 skills</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category: Research -->
+  <section class="category-section">
+    <div class="cat-section-header">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="cat-section-title">researchIndex.ts</span>
+      <span class="cat-section-count">5 research →</span>
+    </div>
+    <div class="cat-section-body">
+      <div class="cat-export-header">
+        <span class="cat-export-icon">🔬</span>
+        <span class="keyword">export</span> <span class="cat-export-name">Research</span>
+        <span class="cat-export-stats">// 21689 skills</span>
+      </div>
+      <div class="sub-categories-grid">
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">academic.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Academic</span>
+            <br><span class="comment">// 7175 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">computational-chemistry.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Computational Chemistry</span>
+            <br><span class="comment">// 4150 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">bioinformatics.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Bioinformatics</span>
+            <br><span class="comment">// 3800 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">lab-tools.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Lab Tools</span>
+            <br><span class="comment">// 2964 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">scientific-computing.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Scientific Computing</span>
+            <br><span class="comment">// 2100 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">astronomy-physics.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Astronomy & Physics</span>
+            <br><span class="comment">// 1500 skills</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category: Lifestyle -->
+  <section class="category-section">
+    <div class="cat-section-header">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="cat-section-title">lifestyleIndex.ts</span>
+      <span class="cat-section-count">6 lifestyle →</span>
+    </div>
+    <div class="cat-section-body">
+      <div class="cat-export-header">
+        <span class="cat-export-icon">🌿</span>
+        <span class="keyword">export</span> <span class="cat-export-name">Lifestyle</span>
+        <span class="cat-export-stats">// 8977 skills</span>
+      </div>
+      <div class="sub-categories-grid">
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">literature-writing.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Literature & Writing</span>
+            <br><span class="comment">// 2380 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">wellness-health.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Wellness & Health</span>
+            <br><span class="comment">// 1950 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">motivation-nutrition.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Motivation & Nutrition</span>
+            <br><span class="comment">// 1500 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">philosophy-ethics.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Philosophy & Ethics</span>
+            <br><span class="comment">// 1200 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">arts-crafts.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Arts & Crafts</span>
+            <br><span class="comment">// 980 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">culinary-arts.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Culinary Arts</span>
+            <br><span class="comment">// 967 skills</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category: Databases -->
+  <section class="category-section">
+    <div class="cat-section-header">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="cat-section-title">databasesIndex.ts</span>
+      <span class="cat-section-count">4 databases →</span>
+    </div>
+    <div class="cat-section-body">
+      <div class="cat-export-header">
+        <span class="cat-export-icon">🗄</span>
+        <span class="keyword">export</span> <span class="cat-export-name">Databases</span>
+        <span class="cat-export-stats">// 8315 skills</span>
+      </div>
+      <div class="sub-categories-grid">
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">sql-databases.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">SQL Databases</span>
+            <br><span class="comment">// 3400 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">database-tools.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Database Tools</span>
+            <br><span class="comment">// 2100 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">nosql-databases.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">NoSQL Databases</span>
+            <br><span class="comment">// 1815 skills</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category: Blockchain -->
+  <section class="category-section">
+    <div class="cat-section-header">
+      <div class="terminal-dots">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <span class="cat-section-title">blockchainIndex.ts</span>
+      <span class="cat-section-count">3 blockchain →</span>
+    </div>
+    <div class="cat-section-body">
+      <div class="cat-export-header">
+        <span class="cat-export-icon">⛓</span>
+        <span class="keyword">export</span> <span class="cat-export-name">Blockchain</span>
+        <span class="cat-export-stats">// 6396 skills</span>
+      </div>
+      <div class="sub-categories-grid">
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">web3-tools.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Web3 Tools</span>
+            <br><span class="comment">// 2800 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">smart-contracts.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">Smart Contracts</span>
+            <br><span class="comment">// 2100 skills</span>
+          </div>
+        </a>
+        <a href="#" class="sub-cat-card">
+          <span class="sub-cat-file">defi.ts</span>
+          <div class="sub-cat-info">
+            <span class="keyword">import</span> <span class="string">DeFi</span>
+            <br><span class="comment">// 1496 skills</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+  </div><!-- end hidden -->
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="footer-terminal">
+          <span class="footer-prompt">$ cat README.md</span>
+        </div>
+        <h3># Skills Marketplace</h3>
+        <p>Discover and explore AI skills built by the community.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>$ get remote -v</h4>
+          <a href="#">⊙ Twitter</a>
+          <a href="#">⊙ GitHub</a>
+          <a href="#">⊙ Reddit</a>
+        </div>
+        <div class="footer-col">
+          <h4>$ ls /resources/</h4>
+          <a href="#">📄 Skills Docs</a>
+          <a href="#">📄 SKILL Document</a>
+          <a href="#">📄 Official Skills</a>
+          <a href="#">📄 Codex Skills Docs</a>
+          <a href="#">📄 Agent Skills Spec</a>
+        </div>
+        <div class="footer-col">
+          <h4>$ ls /legal/</h4>
+          <a href="#">📄 About</a>
+          <a href="#">📄 Changelog</a>
+          <a href="#">📄 Privacy Policy</a>
+          <a href="#">📄 Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-left">
+        <span>☀ online v0.1.0 Skill Marketplace</span>
+      </div>
+      <div class="footer-bottom-center">
+        <button class="cmd-btn small">$ cd</button>
+        <button class="cmd-btn small">$ top</button>
+      </div>
+      <div class="footer-bottom-right">
+        <span>© 2026 Skills Marketplace.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data-loader.js"></script>
+  <script>
+    document.querySelector('.close-banner')?.addEventListener('click', () => {
+      document.querySelector('.manus-banner').style.display = 'none';
+    });
+
+    const catIcons = {
+      'Tools': '🛠', 'Business': '💼', 'Development': '💻',
+      'Data & AI': '🤖', 'Testing & Security': '🔒', 'DevOps': '🎨',
+      'Documentation': '📖', 'Content & Media': '✏️', 'Research': '🔬',
+      'Lifestyle': '🌿', 'Databases': '🗄', 'Blockchain': '⛓',
+    };
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const data = await loadSkills();
+      const groups = groupByCategory(data.skills);
+      const container = document.getElementById('categoriesContainer');
+
+      const sorted = Object.entries(groups).sort((a, b) => b[1].length - a[1].length);
+      let html = '';
+
+      for (const [category, skills] of sorted) {
+        const icon = catIcons[category] || '📦';
+        const slug = category.toLowerCase().replace(/[^a-z]/g, '-');
+        const topSkills = skills.slice(0, 8);
+
+        html += `
+          <section class="category-section">
+            <div class="cat-section-header">
+              <div class="terminal-dots">
+                <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              </div>
+              <span class="cat-section-title">${slug}Index.ts</span>
+              <span class="cat-section-count">${skills.length} ${slug} →</span>
+            </div>
+            <div class="cat-section-body">
+              <div class="cat-export-header">
+                <span class="cat-export-icon">${icon}</span>
+                <span class="keyword">export</span> <span class="cat-export-name">${escapeHtml(category)}</span>
+                <span class="cat-export-stats">// ${skills.length} skills</span>
+              </div>
+              <div class="sub-categories-grid">
+                ${topSkills.map(s => `
+                  <a href="skill-detail.html?id=${s.id}" class="sub-cat-card">
+                    <span class="sub-cat-file">${escapeHtml(s.name)}.md</span>
+                    <div class="sub-cat-info">
+                      <span class="keyword">import</span> <span class="string">${escapeHtml(s.name)}</span>
+                      <br><span class="comment">// ${s.stars >= 1000 ? (s.stars/1000).toFixed(1)+'k' : s.stars} stars</span>
+                    </div>
+                  </a>
+                `).join('')}
+              </div>
+              <div class="cat-view-all">
+                <a href="search.html?category=${encodeURIComponent(category)}" class="cmd-btn">$ cd /${slug} && ls → (${skills.length} skills)</a>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      container.innerHTML = html;
+    });
+  </script>
+</body>
+</html>
